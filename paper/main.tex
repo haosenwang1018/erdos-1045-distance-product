@@ -1,0 +1,161 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{remark}{Remark}
+
+\title{An Improved Asymptotic Lower Bound for Even $n$ in Erd\H{o}s Problem \#1045}
+\author{Haosen Wang\thanks{Developed with AI assistance. Code and independent verification scripts: \url{https://github.com/haosenwang1018/erdos-1045-distance-product}.}}
+\date{December 9, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For $n \ge 2$, let $\Delta_{\max}(n) = \max \prod_{0 \le i \neq j < n} |z_i - z_j|$ over all $n$-point configurations $z_0, \dots, z_{n-1} \in \mathbb{C}$ of diameter at most $2$ (Erd\H{o}s--Herzog--Piranian, 1958; Erd\H{o}s Problem \#1045). For even $n$, the regular $n$-gon achieves $\Delta = n^n$, and Sothanaphan (December 2025) proved $\liminf_{n\to\infty,\,2\mid n} \Delta_{\max}(n)/n^n \ge \exp(\frac{7}{8}\zeta(3) - \frac{\pi^4}{96}) \approx 1.037819$. We give an elementary $3$-fold symmetric triangle-wave radial perturbation on uniform angles that eliminates the trivial $k=1$ translation harmonic and proves
+\[
+\liminf_{\substack{n \to \infty \\ 2 \mid n}} \frac{\Delta_{\max}(n)}{n^n} \ge \exp\!\left(\frac{7}{24}\zeta(3) - \frac{\pi^4}{864}\right) = 1.2685289558\dots,
+\]
+improving the excess over $1$ by a factor of $7.10\times$.
+\end{abstract}
+
+\section{Introduction and Main Result}
+
+Erd\H{o}s, Herzog, and Piranian (1958) asked for the maximum possible value of the squared distance product
+\[
+\Delta(z_0, \dots, z_{n-1}) = \prod_{0 \le i \neq j < n} |z_i - z_j|
+\]
+subject to $\max_{i,j} |z_i - z_j| \le 2$. For even $n$, the regular $n$-gon inscribed in the unit circle achieves $\Delta = n^n$. Recently, Sothanaphan (2025) showed that $\Delta_{\max}(n)/n^n$ stays strictly bounded away from $1$ along even $n$, proving $\liminf_{n\to\infty,\,2\mid n} \Delta_{\max}(n)/n^n \ge 1.037819\dots$.
+
+\begin{theorem}\label{thm:main}
+Along all even integers $n = 2m$,
+\[
+\liminf_{\substack{n \to \infty \\ 2 \mid n}} \frac{\Delta_{\max}(n)}{n^n} \ge \exp\!\left(\frac{7}{24}\zeta(3) - \frac{\pi^4}{864}\right) = 1.2685289558\dots.
+\]
+\end{theorem}
+
+\begin{remark}
+More generally, for any odd integer $p \ge 1$, the $p$-fold symmetric triangle-wave perturbation $r_j = 1 + \frac{\pi^2}{4pn}(1 - \frac{2}{n})\Lambda_p(2\pi j/n)$ yields $\exp\!\left(\frac{7\zeta(3)}{8p} - \frac{\pi^4}{96p^2}\right)$. Sothanaphan's constant corresponds to $p=1$, where the dominant $k=1$ Fourier harmonic wastes slope budget on a rigid translation (contributing $k-1=0$). Taking $p=3$ eliminates $k=1$ completely and maximizes the exponent over all odd $p$.
+\end{remark}
+
+\section{Construction and Diameter Verification}
+
+Define the $\frac{2\pi}{3}$-periodic triangle wave $\Lambda_3 : \mathbb{R} \to [-1,1]$ by setting $t = \theta \bmod \frac{2\pi}{3} \in [0, \frac{2\pi}{3})$ and
+\[
+\Lambda_3(\theta) = \begin{cases}
+1 - \dfrac{6}{\pi}t, & 0 \le t \le \dfrac{\pi}{3}, \\[8pt]
+\dfrac{6}{\pi}t - 3, & \dfrac{\pi}{3} \le t < \dfrac{2\pi}{3}.
+\end{cases}
+\]
+Then $\Lambda_3$ is even, $\pi$-anti-periodic ($\Lambda_3(\theta + \pi) = -\Lambda_3(\theta)$), globally $\frac{6}{\pi}$-Lipschitz with respect to the circle metric $d_{\mathbb{T}}(\theta_1,\theta_2) = \min_{q\in\mathbb{Z}}|\theta_1-\theta_2+2\pi q|$, and has the uniformly convergent Fourier series
+\begin{equation}\label{eq:fourier}
+\Lambda_3(\theta) = \frac{8}{\pi^2}\sum_{\substack{m \ge 1 \\ m\text{ odd}}} \frac{\cos(3m\theta)}{m^2}.
+\end{equation}
+
+For any even integer $n \ge 6$, define $z_0, \dots, z_{n-1} \in \mathbb{C}$ by
+\[
+\phi_j = \frac{2\pi j}{n}, \qquad A_n = \frac{\pi^2}{12}\left(1 - \frac{2}{n}\right), \qquad \epsilon_j = \frac{A_n}{n}\Lambda_3(\phi_j), \qquad r_j = 1 + \epsilon_j, \qquad z_j = r_j e^{i\phi_j}.
+\]
+
+\begin{lemma}[Diameter Bound]\label{lem:diam}
+For every even $n \ge 106$ and all $0 \le i < j < n$, $|z_i - z_j| \le 2$.
+\end{lemma}
+
+\begin{proof}
+Let $\delta = \pi - d_{\mathbb{T}}(\phi_i,\phi_j) \in [0,\pi)$. If $\delta = 0$ (antipodal pair $j = i + n/2$), then $\phi_j = \phi_i + \pi$, so $\Lambda_3(\phi_j) = -\Lambda_3(\phi_i)$, $r_i + r_j = 2$, and $|z_i - z_j| = r_i + r_j = 2$.
+
+Assume now $\delta > 0$. Since $n$ is even and $\phi_i,\phi_j \in \frac{2\pi}{n}\mathbb{Z}$, we have $\delta \ge \frac{2\pi}{n}$. By $\pi$-anti-periodicity and the $\frac{6}{\pi}$-Lipschitz bound,
+\[
+|\epsilon_i + \epsilon_j| = \frac{A_n}{n}\bigl|\Lambda_3(\phi_i) - \Lambda_3(\phi_j - \pi)\bigr| \le \frac{\pi}{2n}\left(1 - \frac{2}{n}\right)\delta.
+\]
+Hence
+\[
+(r_i + r_j)^2 - 4 = 4(\epsilon_i + \epsilon_j) + (\epsilon_i + \epsilon_j)^2 \le \frac{2\pi\delta}{n}\left(1 - \frac{2}{n}\right) + \frac{\pi^2\delta^2}{4n^2}.
+\]
+Meanwhile, $|\epsilon_k| \le \frac{\pi^2}{12n}$ implies $r_i r_j \ge (1 - \frac{\pi^2}{12n})^2 > 1 - \frac{\pi^2}{6n}$. We compare with $4 r_i r_j \sin^2(\delta/2)$ in the exact identity $|z_i - z_j|^2 = (r_i + r_j)^2 - 4 r_i r_j \sin^2(\delta/2)$:
+\begin{itemize}
+\item If $\frac{2\pi}{n} \le \delta \le \frac{6\pi}{n}$, then $\sin^2(\delta/2) \ge \frac{\delta^2}{4}(1 - \frac{\delta^2}{12}) \ge \frac{\delta^2}{4}(1 - \frac{3\pi^2}{n^2})$. Using $\delta^2 \ge \frac{2\pi\delta}{n}$,
+\[
+4 r_i r_j \sin^2(\delta/2) - \bigl((r_i+r_j)^2 - 4\bigr) \ge \frac{2\pi\delta}{n^2}\left(\left(2 - \frac{\pi^2}{6}\right) - \frac{15\pi^2}{4n}\right) > 0
+\]
+for all $n \ge 106$ (since $2 - \frac{\pi^2}{6} > 0.355$ and $\frac{15\pi^2}{4 \cdot 106} < 0.350$).
+\item If $\frac{6\pi}{n} < \delta < \pi$, then $\sin(\delta/2) \ge \frac{\delta}{\pi}$ gives $4\sin^2(\delta/2) \ge \frac{4\delta^2}{\pi^2} > \frac{24\delta}{\pi n}$, so
+\[
+4 r_i r_j \sin^2(\delta/2) > \frac{24\delta}{\pi n}\left(1 - \frac{\pi^2}{6n}\right) > \frac{2\pi\delta}{n} + \frac{\pi^3\delta}{4n^2} \ge (r_i + r_j)^2 - 4
+\]
+for all $n \ge 24$.
+\end{itemize}
+Thus $|z_i - z_j|^2 \le 4$ in all cases.
+\end{proof}
+
+\section{Uniform Taylor Expansion and Exact Parseval Diagonalization}
+
+Using $\prod_{i \neq j} |e^{i\phi_i} - e^{i\phi_j}| = n^n$, write
+\[
+\log\frac{\Delta(z_0,\dots,z_{n-1})}{n^n} = \sum_{i \neq j} \log|1 + w_{ij}|, \qquad w_{ij} = \frac{\epsilon_i e^{i\phi_i} - \epsilon_j e^{i\phi_j}}{e^{i\phi_i} - e^{i\phi_j}} = \frac{\epsilon_i + \epsilon_j}{2} + i\frac{\epsilon_i - \epsilon_j}{2}\cot\!\left(\frac{\phi_i - \phi_j}{2}\right).
+\]
+
+\begin{lemma}[Uniform Remainder]\label{lem:taylor}
+For all $i \neq j$, $|w_{ij}| < \frac{2.4}{n}$. Setting $f(\theta) = \frac{\pi^2}{12}\Lambda_3(\theta)$,
+\[
+\log\frac{\Delta(z_0,\dots,z_{n-1})}{n^n} = \left(1 - \frac{2}{n}\right)^2 S_n(f) + O\!\left(\frac{1}{n}\right),
+\]
+where
+\[
+S_n(u) = \frac{1}{8n^2}\sum_{i \neq j}\left[\bigl(u(\phi_i) - u(\phi_j)\bigr)^2\cot^2\!\left(\frac{\phi_i - \phi_j}{2}\right) - \bigl(u(\phi_i) + u(\phi_j)\bigr)^2\right].
+\]
+\end{lemma}
+
+\begin{proof}
+For all $i \neq j$, $|\frac{\epsilon_i+\epsilon_j}{2}| \le \frac{\pi^2}{12n}$, and by the Lipschitz bound $|\epsilon_i - \epsilon_j| \le \frac{\pi}{2n} d_{\mathbb{T}}(\phi_i,\phi_j)$ together with $|\cot x| \le \frac{1}{|x|}$ for $0 < |x| \le \frac{\pi}{2}$,
+\[
+\left|\frac{\epsilon_i - \epsilon_j}{2}\cot\!\left(\frac{\phi_i - \phi_j}{2}\right)\right| \le \frac{\pi}{4n} d_{\mathbb{T}}(\phi_i,\phi_j) \cdot \frac{2}{d_{\mathbb{T}}(\phi_i,\phi_j)} = \frac{\pi}{2n}.
+\]
+Hence $|w_{ij}| \le \frac{\pi^2/12 + \pi/2}{n} < \frac{2.4}{n}$ uniformly. For $|w| \le \frac{1}{2}$, $|\log|1+w| - \operatorname{Re}(w) + \frac{1}{2}\operatorname{Re}(w^2)| \le |w|^3$. Summing over all $n(n-1)$ pairs:
+\begin{enumerate}
+\item $\sum_{i \neq j} \operatorname{Re}(w_{ij}) = (n-1)\sum_{i=0}^{n-1}\epsilon_i = 0$ since $n$ is even and $\epsilon_{i+n/2} = -\epsilon_i$.
+\item $\sum_{i \neq j} |w_{ij}|^3 \le n(n-1)\bigl(\frac{2.4}{n}\bigr)^3 < \frac{14}{n}$.
+\item $-\frac{1}{2}\operatorname{Re}(w_{ij}^2) = \frac{1}{8}(\epsilon_i - \epsilon_j)^2\cot^2\!\left(\frac{\phi_i-\phi_j}{2}\right) - \frac{1}{8}(\epsilon_i + \epsilon_j)^2$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The quadratic form $S_n$ on $\mathbb{R}^n$ is circulant and symmetric, so its associated bilinear form is diagonalized by the discrete Fourier basis. Since $f(\phi_j)$ is real, even, and $\pi$-anti-periodic, it expands over odd frequencies $1 \le k \le n/2$:
+\[
+f(\phi_j) = \sum_{\substack{1 \le k \le n/2 \\ k\text{ odd}}} \hat{f}_n(k)\cos(k\phi_j), \qquad S_n(f) = \sum_{\substack{1 \le k \le n/2 \\ k\text{ odd}}} \hat{f}_n(k)^2 S_n(\cos k\theta).
+\]
+For any integer $1 \le k < n/2$, $\sum_{i=0}^{n-1}(\cos k\phi_i - \cos k\phi_{i+m})^2 = 2n\sin^2(\frac{\pi k m}{n})$, and
+\[
+\sin(kx)\cot(x) = \frac{1}{2}(e^{ix} + e^{-ix})\sum_{r=0}^{k-1} e^{i(k-1-2r)x} = \frac{1}{2}e^{ikx} + \frac{1}{2}e^{-ikx} + \sum_{r=1}^{k-1} e^{i(k-2r)x}.
+\]
+Because $k < n/2$, all frequencies in $[-k,k]$ are distinct modulo $n$. Discrete Parseval on $\mathbb{Z}/n\mathbb{Z}$ (subtracting the $m=0$ value $k^2/n$) gives
+\[
+\frac{1}{n}\sum_{m=1}^{n-1}\sin^2\!\left(\frac{\pi k m}{n}\right)\cot^2\!\left(\frac{\pi m}{n}\right) = \left(\frac{1}{4} + \frac{1}{4} + k - 1\right) - \frac{k^2}{n} = k - \frac{1}{2} - \frac{k^2}{n}.
+\]
+Since $\frac{1}{8n^2}\sum_{i\neq j}(\cos k\phi_i + \cos k\phi_j)^2 = \frac{1}{8} - \frac{1}{4n}$, we obtain the exact identity
+\[
+S_n(\cos k\theta) = \frac{k-1}{4} - \frac{k^2-1}{4n} \ge 0.
+\]
+When $n/2$ is odd, the Nyquist mode $k = n/2$ ($\cos(k\phi_j) = (-1)^j$) also satisfies $S_n((-1)^j) > 0$. Thus every term in $S_n(f)$ is nonnegative. Fix any odd $K \ge 1$. For all even $n > 2K$, dropping modes $k > K$ yields
+\[
+S_n(f) \ge \sum_{\substack{1 \le k \le K \\ k\text{ odd}}} \left(\frac{k-1}{4} - \frac{k^2-1}{4n}\right)\hat{f}_n(k)^2.
+\]
+By absolute convergence of \eqref{eq:fourier}, $\lim_{n\to\infty}\hat{f}_n(k) = a_k$, where $a_{3m} = \frac{2}{3m^2}$ ($m$ odd) and $a_k = 0$ otherwise. Taking $\liminf_{n\to\infty}$ and then $K \to \infty$,
+\[
+\liminf_{\substack{n \to \infty \\ 2 \mid n}} S_n(f) \ge \sum_{\substack{m \ge 1 \\ m\text{ odd}}} \frac{3m - 1}{4}\cdot\frac{4}{9m^4} = \frac{1}{3}\cdot\frac{7}{8}\zeta(3) - \frac{1}{9}\cdot\frac{15}{16}\zeta(4) = \frac{7}{24}\zeta(3) - \frac{\pi^4}{864}.
+\]
+Combining with Lemmas~\ref{lem:diam} and \ref{lem:taylor} and exponentiating completes the proof.
+\end{proof}
+
+\section*{Independent Verification}
+The accompanying script \texttt{verify\_even\_record.py} independently verifies the discrete Parseval identity ($< 3.9 \times 10^{-15}$ error), exact diameter $\le 2$ with zero rescaling for all even $6 \le n \le 300$, and direct raw convergence of $\Delta/n^n$ up to $n = 1920$ (`1.26718312`).
+
+\begin{thebibliography}{9}
+\bibitem{EHP58} P.~Erd\H{o}s, F.~Herzog, and G.~Piranian, \emph{Metric properties of polynomials}, J.\ Analyse Math.\ \textbf{6} (1958), 125--148.
+\bibitem{Soth25} N.~Sothanaphan, \emph{An improved lower bound to Erd\H{o}s' problem concerning products of distances for fixed diameter}, arXiv preprint, December 2025.
+\end{thebibliography}
+
+\end{document}
